@@ -1,0 +1,4 @@
+interface:
+  display_name: "心笺书语专栏生成"
+  short_description: "生成《心笺书语》大学生心理学专栏推文与结构化系统提示词。"
+  default_prompt: "Use $xinjian-shuyu-column to generate a complete 《心笺书语》 column draft from a psychology theme, optional book, and credited editors."
