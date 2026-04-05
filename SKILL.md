@@ -76,6 +76,7 @@ If the user omits the book:
 ## Output Notes
 
 - Default output format is Markdown, not DOCX.
+- Read and write all Chinese text files in UTF-8 to avoid mojibake in prompts, references, templates, and generated copy.
 - Keep the fixed section order of the column.
 - Use real image Markdown for the book cover and author portrait.
 - Use parenthesized English AI-image prompts for any other illustration needs.
