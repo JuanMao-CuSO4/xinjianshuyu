@@ -41,7 +41,12 @@ If the user omits the book:
    - use them to understand the book's recurring themes, reader takeaways, and emotional texture
    - do not expose this gathering process in the final prose
 7. If the user asks for DOCX output or gives a Word template, use the host tool's available `doc` skill workflow when present and treat the template as binding
-8. Before finalizing, verify:
+8. On Windows or mixed-encoding environments, treat non-ASCII paths as a reliability risk:
+   - read local Markdown references with explicit UTF-8 when the shell allows it
+   - resolve user-provided DOCX/template paths programmatically (`Get-ChildItem`, `Resolve-Path`, `Path.glob`) instead of manually retyping Chinese or full-width punctuation paths
+   - if `python-docx` or a shell tool rejects the original path, copy the file into `tmp/docs/` with an ASCII filename before reading or editing
+   - when extracting text through Python for inspection, set `PYTHONIOENCODING=utf-8` or equivalent to reduce mojibake in terminal output
+9. Before finalizing, verify:
    - the real-world section uses campus scenes only
    - the article reads as “借书喻理，疗愈生活”, not “实验复盘”
    - psychology explanations are accurate and conservative
@@ -68,6 +73,7 @@ If the user omits the book:
   - `Wenan | Academic Department {credited_name}`
   - `Editor | Media Department {credited_name}`
   - `Responsible Editors | Zhang Libing Xie Zonghan`
+- On Windows, do not trust raw terminal rendering as the only check for Chinese text; reopen the saved DOCX or inspect escaped Unicode output before concluding the content is corrupted.
 - Do not generate, reserve, or scaffold a reader-letter section unless the user supplies authentic letters.
 - Do not claim a psychology concept, law, or experiment unless you are confident it is correct.
 - Avoid diagnostic language, moralizing, and exaggerated cure-style promises.
@@ -76,7 +82,6 @@ If the user omits the book:
 ## Output Notes
 
 - Default output format is Markdown, not DOCX.
-- Read and write all Chinese text files in UTF-8 to avoid mojibake in prompts, references, templates, and generated copy.
 - Keep the fixed section order of the column.
 - Use real image Markdown for the book cover and author portrait.
 - Use parenthesized English AI-image prompts for any other illustration needs.
@@ -87,6 +92,8 @@ If the user omits the book:
 - If a Word template exists, prioritize faithful DOCX production over Markdown-only approximation.
 - Default internal template path: `templates/xinjian-shuyu-template.docx`.
 - When filling the DOCX template, explicitly map each paragraph to one of three layout behaviors: centered heading/image line, first-line-indented body text, or right-aligned signature line.
+- For DOCX work on Windows, prefer ASCII filenames for temporary files and default outputs even when the article title is Chinese; rename only after a successful save if the user explicitly needs a Chinese filesystem name.
+- After saving a DOCX, reopen it and confirm critical headings, signatures, and embedded images exist; do not assume success from the shell exit code alone.
 
 ## Resources
 

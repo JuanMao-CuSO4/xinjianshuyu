@@ -103,8 +103,7 @@ python scripts/generate_template.py
 
 - Keep the folder name as `xinjian-shuyu-column`.
 - Preserve the internal directory layout.
-- Read and save all Chinese Markdown and text files as UTF-8.
-- If your host tool supports explicit file encoding control, force UTF-8 when loading `SKILL.md`, `references/*.md`, and generated Markdown output.
+- Save markdown files as UTF-8.
 - `agents/openai.yaml` is optional metadata; hosts that do not use it can safely ignore it.
 
 ## Sources
