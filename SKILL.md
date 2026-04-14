@@ -59,7 +59,7 @@ If the user omits the book:
 ## Hard Rules
 
 - Write for university students, not workplace professionals.
-- Keep the real-world section strongly campus-bound: exams, dorm life, group work, clubs, counseling hesitation, mentor talks, internships anxiety, postgraduate entrance pressure, and similar student contexts.
+- Keep the real-world section relatable to youth: you can use campus-bound context (exams, dorm life, group work) AND universal everyday life / consumption scenarios (e.g. internet shopping traps, influencer culture) that resonate with Gen-Z. Never write workplace politicking or middle-age family drama.
 - The emotional task is to receive the reader first, then explain the mechanism; do not lecture.
 - Even when the user gives an experiment name, do not recommend the source paper or a textbook. Convert it into a student-life theme and attach a popular psychology book instead.
 - Favor books with narrative warmth, relational insight, and self-understanding value over books with dense theory exposition.
@@ -70,9 +70,9 @@ If the user omits the book:
 - In `延伸阅读`, only annotate the theory/effect already covered by the companion science/experiment article for this issue. Do not switch to adjacent concepts just because they are related.
 - Keep the interaction block with the exact email `24630303@sus.edu.cn` and the exact incentive about winning the fourth-column score reward.
 - Preserve the fixed ending lines:
-  - `Wenan | Academic Department {credited_name}`
-  - `Editor | Media Department {credited_name}`
-  - `Responsible Editors | Zhang Libing Xie Zonghan`
+  - `文案 | 学术部 {credited_name}`
+  - `本版编辑 | 媒体部/学术部 {credited_name}`
+  - `责任编辑 | 张李兵 谢宗含`
 - On Windows, do not trust raw terminal rendering as the only check for Chinese text; reopen the saved DOCX or inspect escaped Unicode output before concluding the content is corrupted.
 - Do not generate, reserve, or scaffold a reader-letter section unless the user supplies authentic letters.
 - Do not claim a psychology concept, law, or experiment unless you are confident it is correct.
